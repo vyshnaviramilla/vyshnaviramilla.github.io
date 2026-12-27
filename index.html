@@ -5,339 +5,344 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vyshnavi Ramilla | Portfolio</title>
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+:root {
+  --bg: #080b16;
+  --panel: #111729;
+  --cyan: #55e6ef;
+  --purple: #a78bfa;
+  --muted: #a5aec3;
+  --border: rgba(255,255,255,.1);
 }
-
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
 body {
-  font-family: Arial, sans-serif;
-  background: #080b18;
-  color: #ffffff;
-  line-height: 1.7;
+  background:var(--bg); color:#fff;
+  font-family:Inter,Arial,sans-serif; line-height:1.7;
 }
-
+a { color:inherit; text-decoration:none; }
 header {
-  padding: 20px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  background: #080b18;
-  border-bottom: 1px solid #252b43;
-  z-index: 10;
+  position:sticky; top:0; z-index:10;
+  background:rgba(8,11,22,.92);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+  padding:17px 8%;
+  display:flex; justify-content:space-between; align-items:center;
 }
-
-.logo {
-  color: #50dfff;
-  font-size: 22px;
-  font-weight: bold;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 20px;
-  font-size: 14px;
-}
-
-nav a:hover {
-  color: #50dfff;
-}
-
-section {
-  padding: 75px 10%;
-}
-
+.logo { font-size:23px; font-weight:800; color:var(--cyan); }
+nav { display:flex; flex-wrap:wrap; gap:22px; }
+nav a { color:#c8cde0; font-size:13px; transition:.3s; }
+nav a:hover { color:var(--cyan); }
+section { padding:95px 10%; }
 .hero {
-  min-height: 85vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
+  min-height:85vh; display:grid;
+  grid-template-columns:1.3fr .7fr;
+  align-items:center; gap:50px;
+  background:radial-gradient(ellipse at 85% 45%,rgba(92,68,180,.16),transparent 40%);
 }
-
-.hero p:first-child {
-  color: #50dfff;
+.eyebrow { color:var(--cyan); letter-spacing:3px; font-size:12px; font-weight:700; }
+h1 { font-size:clamp(42px,6vw,72px); line-height:1.12; margin:18px 0; letter-spacing:-2px; }
+.gradient {
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
 }
-
-h1 {
-  font-size: clamp(38px, 7vw, 65px);
-  line-height: 1.2;
-  margin: 15px 0;
-}
-
-h1 span, h2 span {
-  color: #50dfff;
-}
-
-h2 {
-  font-size: 32px;
-  margin-bottom: 25px;
-}
-
-.subtitle {
-  color: #b8c0d8;
-  max-width: 650px;
-  margin-bottom: 25px;
-}
-
+.hero h2 { font-size:21px; color:#d5d9e8; font-weight:500; margin-bottom:16px; }
+.intro { color:var(--muted); max-width:600px; margin-bottom:25px; }
+.buttons { display:flex; gap:12px; flex-wrap:wrap; margin:25px 0; }
 .btn {
-  display: inline-block;
-  background: #50dfff;
-  color: #080b18;
-  padding: 11px 22px;
-  border-radius: 7px;
-  text-decoration: none;
-  font-weight: bold;
-  margin: 8px 8px 8px 0;
+  display:inline-block; padding:12px 21px; border-radius:7px;
+  background:linear-gradient(100deg,var(--cyan),#a5a0ff);
+  color:#080b16; font-size:13px; font-weight:700;
+  transition:.3s;
 }
-
-.btn.outline {
-  background: transparent;
-  color: #50dfff;
-  border: 1px solid #50dfff;
+.btn:hover { transform:translateY(-3px); box-shadow:0 8px 25px #55e6ef33; }
+.btn.secondary { background:transparent; color:var(--cyan); border:1px solid var(--cyan); }
+.social { display:flex; gap:22px; color:var(--muted); font-size:13px; }
+.social a:hover { color:var(--cyan); }
+.photo-space {
+  width:min(300px,100%); aspect-ratio:1;
+  border-radius:50%; margin:auto;
+  display:flex; justify-content:center; align-items:center;
+  background:linear-gradient(140deg,#182a43,#211b40);
+  border:2px solid var(--cyan);
+  box-shadow:0 0 35px #55e6ef33,0 0 90px #a78bfa22;
+  color:var(--cyan); font-size:75px; font-weight:800;
 }
-
-.card {
-  background: #11182b;
-  border: 1px solid #273451;
-  border-radius: 12px;
-  padding: 23px;
-  margin: 12px 0;
+.section-title { font-size:35px; margin-bottom:12px; }
+.section-title span { color:var(--cyan); }
+.section-desc { color:var(--muted); margin-bottom:32px; }
+.about-box,.card {
+  background:linear-gradient(145deg,#121a2c,#0e1423);
+  border:1px solid var(--border); border-radius:14px; padding:25px;
+  transition:.3s;
 }
-
-.card h3 {
-  color: #50dfff;
-  margin-bottom: 8px;
+.card:hover,.about-box:hover {
+  transform:translateY(-5px); border-color:#55e6ef77;
 }
-
-.card p, .about-text {
-  color: #b8c0d8;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
-
+.about-box p,.card p { color:var(--muted); font-size:14px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
+.card h3 { color:var(--cyan); font-size:18px; margin-bottom:9px; }
+.card .small { color:var(--purple); font-size:12px; margin-bottom:10px; }
+.tags { display:flex; flex-wrap:wrap; gap:10px; }
 .tag {
-  display: inline-block;
-  background: #192b43;
-  color: #7deaff;
-  padding: 7px 13px;
-  border-radius: 20px;
-  margin: 6px;
-  font-size: 14px;
+  background:#17243a; border:1px solid #263954;
+  padding:8px 14px; border-radius:7px;
+  color:#b9eaf0; font-size:13px;
 }
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #aab3c8;
-  border-top: 1px solid #273451;
+.timeline { border-left:2px solid #55e6ef55; margin-left:8px; padding-left:25px; }
+.timeline .card { margin-bottom:18px; position:relative; }
+.timeline .card:before {
+  content:""; position:absolute; width:11px; height:11px;
+  background:var(--cyan); border-radius:50%;
+  left:-32px; top:29px; box-shadow:0 0 12px var(--cyan);
 }
-
-a {
-  color: #50dfff;
-}
-
-@media(max-width: 700px) {
-  header {
-    flex-direction: column;
-    gap: 12px;
-  }
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-  }
-  nav a {
-    margin: 0;
-  }
-  section {
-    padding: 55px 7%;
-  }
+.card a { color:var(--cyan); font-size:13px; }
+.contact-box { text-align:center; padding:45px 20px; }
+footer { text-align:center; padding:25px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
+.reveal { opacity:0; transform:translateY(25px); transition:.7s; }
+.reveal.show { opacity:1; transform:translateY(0); }
+@media(max-width:800px) {
+  header { flex-direction:column; gap:13px; }
+  nav { justify-content:center; gap:13px; }
+  .hero { grid-template-columns:1fr; text-align:center; padding-top:65px; }
+  .photo-space { grid-row:1; width:210px; }
+  .buttons,.social { justify-content:center; }
+  section { padding:70px 7%; }
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">Vyshnavi.</div>
+  <a class="logo" href="#home">Vyshnavi.</a>
   <nav>
     <a href="#home">Home</a>
     <a href="#about">About</a>
+    <a href="#education">Education</a>
     <a href="#skills">Skills</a>
     <a href="#internships">Internships</a>
     <a href="#projects">Projects</a>
+    <a href="#certificates">Certificates</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <section class="hero" id="home">
-  <p>HELLO, WELCOME TO MY PORTFOLIO</p>
-  <h1>Hi, I'm <span>Vyshnavi Ramilla</span></h1>
-  <h2>AI & ML Student | Aspiring Software Developer</h2>
-  <p class="subtitle">
-    A passionate technology enthusiast interested in
-    Data Analytics, Artificial Intelligence, Machine Learning
-    and Software Development.
-  </p>
   <div>
-    <a class="btn" href="#projects">Explore My Work</a>
-    <a class="btn outline" href="#contact">Contact Me</a>
+    <p class="eyebrow">HELLO, WELCOME TO MY PORTFOLIO</p>
+    <h1>Hi, I'm<br><span class="gradient">Vyshnavi Ramilla</span></h1>
+    <h2>I'm interested in <span class="gradient" id="typing">Artificial Intelligence</span></h2>
+    <p class="intro">
+      B.Tech CSE (AI & ML) at JNTUH. Passionate about
+      Data Analytics, Artificial Intelligence, Machine Learning
+      and building technology-driven solutions.
+    </p>
+    <div class="buttons">
+      <a class="btn" href="#projects">Explore My Projects ↗</a>
+      <a class="btn secondary" href="#contact">Contact Me</a>
+    </div>
+    <div class="social">
+      <a href="https://linkedin.com/in/vyshnavi-ramilla-400781390/" target="_blank">LinkedIn ↗</a>
+      <a href="https://github.com/vyshnaviramilla" target="_blank">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="photo-space">VR</div>
+</section>
+
+<section id="about" class="reveal">
+  <h2 class="section-title">About <span>Me</span></h2>
+  <p class="section-desc">A little introduction about myself</p>
+  <div class="about-box">
+    <p>
+      I am a Computer Science and Engineering student specializing
+      in Artificial Intelligence and Machine Learning at JNTUH
+      University College of Engineering, Manthani.
+      I enjoy exploring new technologies, developing practical
+      projects and learning through internship experiences.
+      My interests include Data Analytics, Machine Learning,
+      Generative AI and Software Development.
+    </p>
   </div>
 </section>
 
-<section id="about">
-  <h2>About <span>Me</span></h2>
-  <p class="about-text">
-    I am a B.Tech Computer Science and Engineering student
-    specializing in Artificial Intelligence and Machine Learning
-    at JNTUH University College of Engineering, Manthani.
-    I enjoy learning new technologies, developing projects
-    and gaining practical experience through internships.
-    I am continuously improving my technical and problem-solving skills.
-  </p>
+<section id="education" class="reveal">
+  <h2 class="section-title">My <span>Education</span></h2>
+  <p class="section-desc">Academic background</p>
+  <div class="timeline">
+    <div class="card">
+      <h3>B.Tech – CSE (AI & ML)</h3>
+      <p>JNTUH University College of Engineering, Manthani</p>
+      <p class="small">2023 – 2027</p>
+      <p>CGPA: 7.05/10</p>
+    </div>
+  </div>
 </section>
 
-<section id="education">
-  <h2>My <span>Education</span></h2>
+<section id="skills" class="reveal">
+  <h2 class="section-title">Technical <span>Skills</span></h2>
+  <p class="section-desc">Technologies and tools I work with</p>
   <div class="card">
-    <h3>B.Tech – CSE (AI & ML)</h3>
-    <p>JNTUH University College of Engineering, Manthani</p>
-    <p>2023 – 2027 | CGPA: 7.05/10</p>
-  </div>
-  <div class="card">
-    <h3>Intermediate – MPC</h3>
-    <p>SKJC Sri Kakathiya Junior College</p>
-    <p>2023 | 90%</p>
-  </div>
-</section>
-
-<section id="skills">
-  <h2>My <span>Skills</span></h2>
-  <div>
-    <span class="tag">Python</span>
-    <span class="tag">Java</span>
-    <span class="tag">C</span>
-    <span class="tag">SQL</span>
-    <span class="tag">Data Analysis</span>
-    <span class="tag">Machine Learning</span>
-    <span class="tag">Generative AI</span>
-    <span class="tag">NLP</span>
-    <span class="tag">Deep Learning</span>
-    <span class="tag">Computer Vision</span>
-    <span class="tag">Pandas</span>
-    <span class="tag">NumPy</span>
-    <span class="tag">Matplotlib</span>
-    <span class="tag">OpenCV</span>
-    <span class="tag">TensorFlow</span>
-    <span class="tag">Git & GitHub</span>
+    <h3>Programming</h3>
+    <div class="tags">
+      <span class="tag">Python</span><span class="tag">Java</span>
+      <span class="tag">C</span><span class="tag">SQL</span>
+    </div>
+    <br>
+    <h3>AI & Data</h3>
+    <div class="tags">
+      <span class="tag">Machine Learning</span><span class="tag">Generative AI</span>
+      <span class="tag">NLP</span><span class="tag">Deep Learning</span>
+      <span class="tag">Computer Vision</span><span class="tag">Data Analytics</span>
+    </div>
+    <br>
+    <h3>Libraries & Tools</h3>
+    <div class="tags">
+      <span class="tag">Pandas</span><span class="tag">NumPy</span>
+      <span class="tag">Matplotlib</span><span class="tag">OpenCV</span>
+      <span class="tag">TensorFlow</span><span class="tag">Streamlit</span>
+      <span class="tag">Git</span><span class="tag">GitHub</span>
+    </div>
   </div>
 </section>
 
-<section id="internships">
-  <h2>My <span>Internships</span></h2>
+<section id="internships" class="reveal">
+  <h2 class="section-title">Internship <span>Experience</span></h2>
+  <p class="section-desc">Training and professional learning experiences</p>
+  <div class="timeline">
+    <div class="card">
+      <h3>Machine Learning & AI</h3>
+      <p class="small">BeeSkilled</p>
+      <p>Learning and applying Artificial Intelligence and Machine Learning concepts.</p>
+    </div>
+    <div class="card">
+      <h3>Data Analyst</h3>
+      <p class="small">BeeSkilled</p>
+      <p>Developing skills in data analysis and working with data tools.</p>
+    </div>
+    <div class="card">
+      <h3>Cloud Computing with AWS</h3>
+      <p class="small">BeeSkilled</p>
+      <p>Learning cloud computing fundamentals and AWS concepts.</p>
+    </div>
+    <div class="card">
+      <h3>AI & ML – Code Unnati</h3>
+      <p class="small">Edunet Foundation</p>
+      <p>Learning AI, Machine Learning, Deep Learning and related technologies.</p>
+    </div>
+    <div class="card">
+      <h3>AI Agents & JavaScript Development</h3>
+      <p class="small">EWB Edutech</p>
+      <p>Learning AI agent development and JavaScript web development.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <h2 class="section-title">Featured <span>Projects</span></h2>
+  <p class="section-desc">Some of my academic and hackathon projects</p>
   <div class="grid">
     <div class="card">
-      <h3>BeeSkilled</h3>
-      <p>Machine Learning & AI Internship</p>
-    </div>
-    <div class="card">
-      <h3>BeeSkilled</h3>
-      <p>Data Analyst Internship</p>
-    </div>
-    <div class="card">
-      <h3>BeeSkilled</h3>
-      <p>Cloud Computing with AWS Internship</p>
-    </div>
-    <div class="card">
-      <h3>Edunet Foundation</h3>
-      <p>AI & ML – Code Unnati Program</p>
-    </div>
-    <div class="card">
-      <h3>Everyone's a Winner</h3>
-      <p>AI Agents and JavaScript Web Development</p>
-    </div>
-  </div>
-</section>
-
-<section id="projects">
-  <h2>My <span>Projects</span></h2>
-  <div class="grid">
-    <div class="card">
+      <p class="small">AI / SMART AGRICULTURE</p>
       <h3>AgriGenius</h3>
-      <p>AI Powered Smart Farming Application</p>
+      <p>AI-powered smart farming application designed to support
+      crop recommendations, yield estimation and plant disease detection.</p>
     </div>
     <div class="card">
+      <p class="small">HACKATHON PROJECT</p>
       <h3>Rescue Vision</h3>
-      <p>Project recognized with First Prize at Infinity Hacks 2026.</p>
+      <p>A project recognized with First Prize at Infinity Hacks 2026,
+      JNTUH University College of Engineering, Manthani.</p>
     </div>
     <div class="card">
+      <p class="small">SUSTAINABILITY / 3D</p>
       <h3>Recyc3D</h3>
-      <p>Project recognized with Second Prize at a Trinity College of Engineering hackathon.</p>
+      <p>A project recognized with Second Prize at a Trinity College
+      of Engineering hackathon.</p>
+    </div>
+    <div class="card">
+      <p class="small">COMPUTER VISION</p>
+      <h3>Yoga Pose Detection</h3>
+      <p>A computer vision project recognized with First Prize
+      at Infinity Hacks 2026.</p>
     </div>
   </div>
 </section>
 
-<section id="achievements">
-  <h2>My <span>Achievements</span></h2>
-  <div class="card">
-    <h3>1st Prize – Infinity Hacks 2026</h3>
-    <p>JNTUH University College of Engineering, Manthani</p>
-  </div>
-  <div class="card">
-    <h3>2nd Prize – Hackathon</h3>
-    <p>Trinity College of Engineering</p>
-  </div>
-</section>
-
-<section id="certifications">
-  <h2>My <span>Certifications</span></h2>
-  <div class="card">
-    <h3>Machine Learning & AI</h3>
-    <p>BeeSkilled</p>
-  </div>
-  <div class="card">
-    <h3>Data Analyst Internship</h3>
-    <p>BeeSkilled</p>
-  </div>
-  <div class="card">
-    <h3>Cloud Computing with AWS</h3>
-    <p>BeeSkilled</p>
+<section id="achievements" class="reveal">
+  <h2 class="section-title">My <span>Achievements</span></h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🏆 First Prize</h3>
+      <p>Infinity Hacks 2026 – Rescue Vision and Yoga Pose Detection.</p>
+    </div>
+    <div class="card">
+      <h3>🥈 Second Prize</h3>
+      <p>Trinity College of Engineering Hackathon – Recyc3D.</p>
+    </div>
   </div>
 </section>
 
-<section id="contact">
-  <h2>Contact <span>Me</span></h2>
-  <div class="card">
-    <p>Let's connect and explore opportunities!</p>
-    <p>Email: ADD_YOUR_EMAIL</p>
-    <p>GitHub:
-      <a href="https://github.com/vyshnaviramilla" target="_blank">
-        GitHub Profile
-      </a>
-    </p>
-    <p>LinkedIn:
-      <a href="https://linkedin.com/in/vyshnavi-ramilla-400781390/"
-         target="_blank">LinkedIn Profile</a>
-    </p>
+<section id="certificates" class="reveal">
+  <h2 class="section-title">My <span>Certifications</span></h2>
+  <p class="section-desc">Professional learning and achievements</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Machine Learning & AI</h3>
+      <p>BeeSkilled</p>
+      <p class="small">Certificate link to be added</p>
+    </div>
+    <div class="card">
+      <h3>Data Analyst</h3>
+      <p>BeeSkilled</p>
+      <p class="small">Certificate link to be added</p>
+    </div>
+    <div class="card">
+      <h3>Cloud Computing with AWS</h3>
+      <p>BeeSkilled</p>
+      <p class="small">Certificate link to be added</p>
+    </div>
+    <div class="card">
+      <h3>AI & JavaScript Development</h3>
+      <p>EWB Edutech</p>
+      <p class="small">Certificate link to be added</p>
+    </div>
   </div>
 </section>
 
-<footer>
-  © 2026 Vyshnavi Ramilla | Personal Portfolio
-</footer>
+<section id="contact" class="reveal">
+  <div class="about-box contact-box">
+    <h2 class="section-title">Let's <span>Connect</span></h2>
+    <p class="section-desc">I'm interested in learning, collaboration and new opportunities.</p>
+    <div class="buttons" style="justify-content:center">
+      <a class="btn" href="https://linkedin.com/in/vyshnavi-ramilla-400781390/" target="_blank">LinkedIn ↗</a>
+      <a class="btn secondary" href="https://github.com/vyshnaviramilla" target="_blank">GitHub ↗</a>
+    </div>
+    <p>Email: Add your email address here</p>
+  </div>
+</section>
 
+<footer>© 2026 Vyshnavi Ramilla | Designed & Developed with care.</footer>
+
+<script>
+const words = ["Artificial Intelligence","Machine Learning","Data Analytics","Software Development"];
+let wordIndex = 0;
+const typing = document.getElementById("typing");
+setInterval(() => {
+  wordIndex = (wordIndex + 1) % words.length;
+  typing.style.opacity = 0;
+  setTimeout(() => {
+    typing.textContent = words[wordIndex];
+    typing.style.opacity = 1;
+  }, 250);
+}, 2200);
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) entry.target.classList.add("show");
+  });
+}, {threshold:0.12});
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
